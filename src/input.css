@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@layer components{
+    .input{
+        @apply bg-blend-saturation backdrop-blur-md text-gray-100 rounded-md border-1 border-gray-400 w-100 h-12 p-3 mt-1 mb-4;
+    }
+    .button{
+        @apply text-black font-bold h-12 w-100 bg-orange-400 rounded mt-3;
+    }
+    .upload{
+        @apply h-30 w-100 rounded border-1 border-dashed border-gray-500;
+    }
+    .back{
+        background-image: url('/assets/images/pattern-squiggly-line-bottom-desktop.svg'),url('/assets/images/pattern-squiggly-line-top.svg'),url('/assets/images/pattern-circle.svg'),url('/assets/images/pattern-lines.svg'),url('/assets/images/background-desktop.png');
+        background-size: fixed, ;
+        background-repeat: no-repeat;
+        background-position: left bottom, right top,center ;
+        
+    }
+}

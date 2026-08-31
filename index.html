@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon.png">
+  <title>Conference ticket generator</title>
+  <link rel="stylesheet" href="./src/output.css">
+</head>
+<body class="text-white back">
+  <header class="h-10 mb-8 ">
+    <div class="flex justify-center align-middle mt-3 mb-3">
+      <img class="px-5" src="./assets/images/logo-mark.svg" alt="">
+      <h2 class="font-bold text-3xl">Coding Conf</h2>
+    </div>
+  </header>
+  <hero class="mb-10 flex justify-center">
+    <div>
+      <h1 class="font-bold text-4xl text-white w-130 text-center">Your Journey to Coding Conf 2025 Starts Here!</h1>
+      <p class="text-1xl text-gray-400 mt-6 w-130 text-center">Secure your spot at next year's biggest coding conference.</p>
+    </div>
+  </hero>
+  <main class="flex justify-center">
+    <form class="">
+      <div>
+        <label for="" class="block">Upload Avatar</label>
+        <label for="fileInput" id="dropArea" class="upload grid place-items-center">
+          <img class="" src="/assets/images/icon-upload.svg" alt="">
+          <p class="text-gray-300">Drag & Drop or Click to upload</p>
+      </label>
+      <input type="file" class="upload hidden" id="fileInput">
+      <p id="preview"><img class="inline p-2" src="/assets/images/icon-info.svg" alt="">upload your photo (JPG or PNG, max size: 500KB</p>
+      </div>
+      <div>
+        <label for="name" class="block">Full Name</label>
+        <input class="input" type="text" id="name" placeholder="Full name">
+      </div>
+      <div>
+        <label for="email" class="block">Email Address</label>
+        <input class="input" type="email" id="email" placeholder="example@email.com">
+      </div>
+      <div>
+        <label for="github" class="block">GirHub Username</label>
+        <input class="input" type="text" id="github" placeholder="@yourusername">
+      </div>
+      <div>
+        <button type="submit" class="button" id="btn">Generate My Ticket</button>
+      </div>
+    </form>
+  </main>
+  <card>
+
+  </card>
+  <script>
+  const dropArea = document.getElementById("dropArea");
+  const fileInput = document.getElementById("fileInput");
+  const preview = document.getElementById("preview");
+  const fullName = document.getElementById("name");
+  const email = document.getElementById("email");
+  const github = document.getElementById("github");
+  const btn = document.getElementById("btn");
+  
+  btn.addEventListener("click", button());
+  function button(){
+    if(fullName.value == null){
+      return alert("Please enter your Full name");
+    }
+  };
+  dropArea.addEventListener("click", () => fileInput.click());
+
+  dropArea.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropArea.classList.add("dragover");
+  });
+
+  dropArea.addEventListener("dragleave", () => {
+    dropArea.classList.remove("dragover");
+  });
+
+  dropArea.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropArea.classList.remove("dragover");
+    handleFiles(e.dataTransfer.files);
+  });
+
+  fileInput.addEventListener("change", () => {
+    handleFiles(fileInput.files);
+  });
+
+  function handleFiles(files) {
+    const file = files[0];
+    if (!file) return;
+
+    preview.innerHTML =  `<p>Uploaded: ${file.name}</p>`;
+
+    if (file.type.startsWith("image/")) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        // preview.innerHTML += <img src="${e.target.result}" alt="avatar"/>;
+        preview.innerHTML += `<img src="${e.target.result}" alt="avatar" class="w-24 h-24 rounded-full mt-2"/>`;
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+</script>
+  
+</body>
+</html>
